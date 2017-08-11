@@ -23,7 +23,7 @@ conn := pool.Get()
 ret, err := conn.Do()
 doSomething(ret)
 ```
-当你想在两种模式切换时，这些代码都不用更改。
+当你想在两种模式下切换时，这些代码都不用更改。
 
 
 值得注意的是pipelining，同步模式的使用如下
@@ -62,8 +62,8 @@ retB := connB.AsyncDo()
 retC := connC.AsyncDo()
 
 retA.Get()
-retB.Get()
 retC.Get()
+retB.Get()
 ```
 
 # 扩展性
@@ -75,21 +75,21 @@ retC.Get()
 
 这个值是固定的，取决于当前测试环境：
 
-1. 和Redis server的网络RTT
+1. 应用程序和Redis server的网络RTT
 1. 应用程序里的并发度
 1. Redis server的连接数上限
 1. 本机的连接数上限
 1. 本机的CPU核数。
 
-举个关于RTT例子：
+举个关于RTT的例子：
 
-测试环境的网络RTT为1ms，测试达到QPS要求后，M被确定到代码中，上线到生产环境，而生产环境的RTT为10ms，那么生产环境的QPS就会比预期要低10倍。或者在生产环境里，由于故障目标Redis server被切到了备机，而备机和应用程序跨了机房，这也会带来同样的问题。
+测试环境的网络RTT为1ms，应用程序经测试达到QPS要求后，M被确定到代码中，然后上线到生产环境，而生产环境的RTT为10ms，那么生产环境的QPS就会比预期要低10倍。或者在生产环境里，由于目标Redis server发生故障而被切到了备机，此时备机和应用程序极有可能会跨机房，这也会带来同样的问题。
 
 ## 异步模式：C
 
 在GoRedis-Async里，C只和应用程序的routine数量有关，上边所述的RTT问题在异步模式下并不存在。
 
-当然，在特定范围内都可以接受，同步和异步模式选择哪种都是适合的。
+当然，在特定范围内都可以被应用程序接受的话，同步和异步模式选择哪种都是适合的。
 
 
 # MM（Min cost Min payload）
