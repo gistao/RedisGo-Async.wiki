@@ -97,4 +97,6 @@ retC.Get()
 
 同步模式从理论上来说，相比较异步模式需要更多的线程和连接资源。下边是RedisGo-Async、redigo、官方redisclient的对比基准测试报告。
 
-![](https://1drv.ms/f/s!AuFjH_thOD2ng8MLkHXP3VdRgTLvJg)
+![](https://github.com/gistao/RedisGo-Async/blob/master/bench/maxrtt.png)
+
+![](https://github.com/gistao/RedisGo-Async/blob/master/bench/minrtt.png)
