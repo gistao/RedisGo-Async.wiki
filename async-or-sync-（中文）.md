@@ -95,7 +95,7 @@ retC.Get()
 # MM（Min cost Min payload）
 基础库好坏的一个重要衡量标准就是MM。
 
-同步模式从理论上来说，相比较异步模式需要更多的线程和连接资源。下边是RedisGo-Async、redigo、官方redisclient的对比[基准测试报告](https://github.com/gistao/RedisGo-Async/blob/master/bench/benchresult.txt)。
+同步模式从理论上来说，相比较异步模式需要更多的线程和连接资源。下边是RedisGo-Async、redigo、官方redisclient的对比[基准测试报告](https://github.com/gistao/RedisGo-Async/blob/master/bench/benchresult.txt)。Y轴是耗时ms，X轴为各对比库，测试数据为1千万条。
 
 ![](https://github.com/gistao/RedisGo-Async/blob/master/bench/maxrtt.png)
 
