@@ -26,20 +26,6 @@ doSomething(ret)
 当你想在两种模式下切换时，这些代码都不用更改。
 
 
-值得注意的是pipelining，同步模式的使用如下
-```
-conn.Send(A)
-conn.Send(B)
-conn.Flush()
-conn.Recive() // ret <-A
-conn.Recive() // ret <-B
-```
-而异步模式是天然支持pipelining的，所以使用还是
-```
-conn.Do(A)
-conn.Do(B)
-```
-
 有时你会希望同时向Redis serverA,B,C请求，最后一次性来处理结果。同步模式的使用如下
 ```
 connA.Send()
